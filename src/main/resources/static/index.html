@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dealership CRM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+    <div id="header">
+        <h1>🚗 Dealership CRM</h1>
+        <p class="subtitle">Content Management System — All Tables &amp; Analytics</p>
+    </div>
+
+    <div id="tabs">
+        <button class="tab-btn active" data-tab="tables">📋 Tables</button>
+        <button class="tab-btn" data-tab="analytics">📊 Analytics</button>
+    </div>
+
+    <div id="status"></div>
+
+    <!-- Tables Tab -->
+    <div id="tab-tables" class="tab-panel">
+        <div class="toolbar">
+            <label for="table-select">Select table:</label>
+            <select id="table-select"></select>
+            <button id="refresh-btn">↺ Refresh</button>
+        </div>
+        <div id="table-controls"></div>
+        <div id="table-view"></div>
+        <div id="form-view"></div>
+    </div>
+
+    <!-- Analytics Tab -->
+    <div id="tab-analytics" class="tab-panel" style="display:none;">
+        <h2>CRM Analytics Queries</h2>
+        <p>Click any query to run it against the live database.</p>
+        <div id="analytics-buttons"></div>
+        <div id="analytics-result"></div>
+    </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
