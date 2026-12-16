@@ -131,10 +131,19 @@ async function loadTable(table) {
     }
 }
 
-tableSelect.addEventListener('change', () => loadTable(tableSelect.value));
-document.getElementById('refresh-btn').addEventListener('click', () => fetchRows(currentTable));
+tableSelect.addEventListener('change', () => {
+    const val = tableSelect.value;
+    if (val) loadTable(val);
+});
+document.getElementById('refresh-btn').addEventListener('click', () => {
+    if (currentTable) fetchRows(currentTable);
+});
 
 async function fetchRows(table, search = '') {
+    if (!table || table === 'undefined') {
+        setStatus('Please select a table first.', true);
+        return;
+    }
     setStatus('Loading records...');
     try {
         const rows = await request(`${api}/tables/${encodeURIComponent(table)}/rows?search=${encodeURIComponent(search)}`);
